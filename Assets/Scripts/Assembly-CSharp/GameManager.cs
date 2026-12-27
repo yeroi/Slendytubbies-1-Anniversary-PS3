@@ -1,4 +1,4 @@
-﻿using Photon;
+using Photon;
 using UnityEngine;
 
 public class GameManager : Photon.MonoBehaviour
