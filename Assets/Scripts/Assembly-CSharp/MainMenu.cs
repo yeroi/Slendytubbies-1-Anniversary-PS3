@@ -363,24 +363,24 @@ public class MainMenu : MonoBehaviour
         PlayerPrefs.SetFloat("AE_Sens",ConsolePad.Sensitivity);PlayerPrefs.SetInt("AE_Invert",ConsolePad.Invert?1:0);
         PlayerPrefs.SetFloat("AE_Vol",AudioListener.volume);PlayerPrefs.Save();
     }
-    bool entering;
+    readonly AnniversaryTransition transition = new AnniversaryTransition();
     void Enter(int map){
-        if(entering)return;
-        entering=true;PlayerPrefs.SetInt("mapID",map);
+        if(transition.Busy)return;
+        PlayerPrefs.SetInt("mapID",map);
         if(PlayerPrefs.GetInt("custardamount",0)<1)PlayerPrefs.SetInt("custardamount",10);
-        Application.LoadLevelAsync("SinglePlayer");
+        transition.Begin("SinglePlayer");
     }
 
 	private void Update()
 	{
-        if(entering)return;
+        if(transition.Busy){transition.Tick();return;}
         if(AnniversaryPad.Return){if(isSettings)SaveOptions();singlePlayer=isSettings=isCredits=multiPlayer2=false;}
 	}
 
 	private void OnGUI()
 	{
 		GUI.skin = menuskin;
-        if(entering){GUI.Box(new Rect(Screen.width/2-115,Screen.height/2-25,230,50),"Cargando...");return;}
+        if(transition.Draw(PlayerPrefs.GetInt("language")==1))return;
         AnniversaryPad.Begin(singlePlayer?1:isSettings?2:isCredits?3:0);
 		if (!isSettings && !isCredits && !singlePlayer && !multiPlayer2)
 		{
@@ -394,7 +394,7 @@ public class MainMenu : MonoBehaviour
 			if (AnniversaryPad.Button(new Rect(20f, Screen.height - 190, 270f, 40f), multiplayer+"  /  Lobbies"))
 			{
 				PhotonNetwork.offlineMode = false;
-				Application.LoadLevel("Lobby");
+				transition.Begin("Lobby");
 			}
 			if (AnniversaryPad.Button(new Rect(20f, Screen.height - 150, 270f, 40f), settings))
 			{

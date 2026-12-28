@@ -50,6 +50,7 @@ public static class AnniversaryBuild {
  }
  }
  public static void PS3(){
+ PlayerSettings.bundleVersion="1.0.2";
  VisualSound.Ensure();
  var so=new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]);
  so.FindProperty("ps3DLCConfigPath").stringValue="DLCconfig.txt";
