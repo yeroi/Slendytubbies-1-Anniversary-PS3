@@ -24,7 +24,7 @@ public class GUIFriendsInRoom : MonoBehaviour
 			{
 				GUILayout.Label(photonPlayer.ToString());
 			}
-			if (GUILayout.Button("Leave"))
+			if (PadPointer.LayoutButton("Leave"))
 			{
 				PhotonNetwork.LeaveRoom();
 			}

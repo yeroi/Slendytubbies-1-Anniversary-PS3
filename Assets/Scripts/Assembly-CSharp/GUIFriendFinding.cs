@@ -44,11 +44,11 @@ public class GUIFriendFinding : MonoBehaviour
 		GUILayout.Label("Your (random) name: " + PhotonNetwork.playerName);
 		GUILayout.Label("Your friends: " + string.Join(", ", friendListOfSomeCommunity));
 		GUILayout.BeginHorizontal();
-		if (GUILayout.Button("Find Friends"))
+		if (PadPointer.LayoutButton("Find Friends"))
 		{
 			PhotonNetwork.FindFriends(friendListOfSomeCommunity);
 		}
-		if (GUILayout.Button("Create Room"))
+		if (PadPointer.LayoutButton("Create Room"))
 		{
 			PhotonNetwork.CreateRoom(null);
 		}
@@ -59,7 +59,7 @@ public class GUIFriendFinding : MonoBehaviour
 			{
 				GUILayout.BeginHorizontal();
 				GUILayout.Label(friend.ToString());
-				if (friend.IsInRoom && GUILayout.Button("join"))
+				if (friend.IsInRoom && PadPointer.LayoutButton("join"))
 				{
 					PhotonNetwork.JoinRoom(friend.Room);
 				}

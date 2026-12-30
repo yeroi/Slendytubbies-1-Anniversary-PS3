@@ -22,7 +22,7 @@ public class DemoOwnershipGui : MonoBehaviour
 		GUI.skin = Skin;
 		GUILayout.BeginArea(new Rect(Screen.width - 200, 0f, 200f, Screen.height));
 		string text = ((!TransferOwnershipOnRequest) ? "rejecting to pass" : "passing objects");
-		if (GUILayout.Button(text))
+		if (PadPointer.LayoutButton(text))
 		{
 			TransferOwnershipOnRequest = !TransferOwnershipOnRequest;
 		}

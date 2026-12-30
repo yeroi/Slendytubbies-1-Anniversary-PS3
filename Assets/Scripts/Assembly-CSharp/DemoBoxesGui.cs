@@ -13,12 +13,12 @@ public class DemoBoxesGui : MonoBehaviour
 		GUILayout.Label(PhotonNetwork.connectionStateDetailed.ToString());
 		if (!PhotonNetwork.connected)
 		{
-			if (GUILayout.Button("Connect"))
+			if (PadPointer.LayoutButton("Connect"))
 			{
 				PhotonNetwork.ConnectUsingSettings(null);
 			}
 		}
-		else if (GUILayout.Button("Disconnect"))
+		else if (PadPointer.LayoutButton("Disconnect"))
 		{
 			PhotonNetwork.Disconnect();
 		}

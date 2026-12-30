@@ -97,11 +97,11 @@ public class GUICustomAuth : MonoBehaviour
 			GUILayout.Label("The error message comes from that service and can be customized.");
 			GUILayout.Space(10f);
 			GUILayout.BeginHorizontal();
-			if (GUILayout.Button("Back"))
+			if (PadPointer.LayoutButton("Back"))
 			{
 				SetStateAuthInput();
 			}
-			if (GUILayout.Button("Help"))
+			if (PadPointer.LayoutButton("Help"))
 			{
 				SetStateAuthHelp();
 			}
@@ -113,16 +113,16 @@ public class GUICustomAuth : MonoBehaviour
 			GUILayout.Label("For this demo set the Authentication URL in the Dashboard to:\nhttp://photon.webscript.io/auth-demo-equals");
 			GUILayout.Label("That authentication-service has no user-database. It confirms any user if 'name equals password'.");
 			GUILayout.Space(10f);
-			if (GUILayout.Button("Configure Authentication (Dashboard)"))
+			if (PadPointer.LayoutButton("Configure Authentication (Dashboard)"))
 			{
 				Application.OpenURL("https://www.exitgames.com/dashboard");
 			}
-			if (GUILayout.Button("Authentication Docs"))
+			if (PadPointer.LayoutButton("Authentication Docs"))
 			{
 				Application.OpenURL("http://doc.exitgames.com/en/pun/current/tutorials/pun-and-facebook-custom-authentication");
 			}
 			GUILayout.Space(10f);
-			if (GUILayout.Button("Back to input"))
+			if (PadPointer.LayoutButton("Back to input"))
 			{
 				SetStateAuthInput();
 			}
@@ -134,7 +134,7 @@ public class GUICustomAuth : MonoBehaviour
 			GUILayout.FlexibleSpace();
 			authToken = GUILayout.TextField(authToken, GUILayout.Width(Screen.width / 4 - 5));
 			GUILayout.EndHorizontal();
-			if (GUILayout.Button("Authenticate"))
+			if (PadPointer.LayoutButton("Authenticate"))
 			{
 				PhotonNetwork.AuthValues = new AuthenticationValues();
 				PhotonNetwork.AuthValues.AuthType = CustomAuthenticationType.Custom;
@@ -143,7 +143,7 @@ public class GUICustomAuth : MonoBehaviour
 				PhotonNetwork.ConnectUsingSettings("1.0");
 			}
 			GUILayout.Space(10f);
-			if (GUILayout.Button("Help", GUILayout.Width(100f)))
+			if (PadPointer.LayoutButton("Help", GUILayout.Width(100f)))
 			{
 				SetStateAuthHelp();
 			}

@@ -19,7 +19,7 @@ public class WorkerInGame : Photon.MonoBehaviour
 
 	public void OnGUI()
 	{
-		if (GUILayout.Button("Return to Lobby"))
+		if (PadPointer.LayoutButton("Return to Lobby"))
 		{
 			PhotonNetwork.LeaveRoom();
 		}

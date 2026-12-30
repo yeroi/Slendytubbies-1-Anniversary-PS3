@@ -72,7 +72,7 @@ public class InRoomRoundTimer : MonoBehaviour
 		GUILayout.Label(string.Format("elapsed: {0:0.000}", num));
 		GUILayout.Label(string.Format("remaining: {0:0.000}", num2));
 		GUILayout.Label(string.Format("turn: {0:0}", num3));
-		if (GUILayout.Button("new round"))
+		if (PadPointer.LayoutButton("new round"))
 		{
 			StartRoundNow();
 		}

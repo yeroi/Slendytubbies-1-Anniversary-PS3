@@ -53,7 +53,7 @@ public class WinScreen : MonoBehaviour
 		Cursor.lockState = CursorLockMode.None;
 		Cursor.visible = true;
 		GUI.skin = guiSkin;
-		if (ConsolePad.Accept||AnniversaryPad.Return||GUI.Button(new Rect(Screen.width / 2 - 200, Screen.height / 2 + 25, 400f, 100f), mainmenu))
+		if (ConsolePad.Accept||AnniversaryPad.Return||PadPointer.Button(new Rect(Screen.width / 2 - 200, Screen.height / 2 + 25, 400f, 100f), mainmenu))
 		{
 			Application.LoadLevel("MENU");
 		}

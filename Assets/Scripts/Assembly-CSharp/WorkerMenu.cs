@@ -70,7 +70,7 @@ public class WorkerMenu : MonoBehaviour
 				GUILayout.Label("Connection failed. Check setup and use Setup Wizard to fix configuration.");
 				GUILayout.Label(string.Format("Server: {0}", new object[1] { PhotonNetwork.ServerAddress }));
 				GUILayout.Label("AppId: " + PhotonNetwork.PhotonServerSettings.AppID.Substring(0, 8) + "****");
-				if (GUILayout.Button("Try Again", GUILayout.Width(100f)))
+				if (PadPointer.LayoutButton("Try Again", GUILayout.Width(100f)))
 				{
 					connectFailed = false;
 					PhotonNetwork.ConnectUsingSettings("0.9");
@@ -95,7 +95,7 @@ public class WorkerMenu : MonoBehaviour
 		GUILayout.BeginHorizontal();
 		GUILayout.Label("Roomname:", GUILayout.Width(150f));
 		roomName = GUILayout.TextField(roomName);
-		if (GUILayout.Button("Create Room", GUILayout.Width(150f)))
+		if (PadPointer.LayoutButton("Create Room", GUILayout.Width(150f)))
 		{
 			PhotonNetwork.CreateRoom(roomName, new RoomOptions
 			{
@@ -105,7 +105,7 @@ public class WorkerMenu : MonoBehaviour
 		GUILayout.EndHorizontal();
 		GUILayout.BeginHorizontal();
 		GUILayout.FlexibleSpace();
-		if (GUILayout.Button("Join Room", GUILayout.Width(150f)))
+		if (PadPointer.LayoutButton("Join Room", GUILayout.Width(150f)))
 		{
 			PhotonNetwork.JoinRoom(roomName);
 		}
@@ -123,7 +123,7 @@ public class WorkerMenu : MonoBehaviour
 		GUILayout.BeginHorizontal();
 		GUILayout.Label(PhotonNetwork.countOfPlayers + " users are online in " + PhotonNetwork.countOfRooms + " rooms.");
 		GUILayout.FlexibleSpace();
-		if (GUILayout.Button("Join Random", GUILayout.Width(150f)))
+		if (PadPointer.LayoutButton("Join Random", GUILayout.Width(150f)))
 		{
 			PhotonNetwork.JoinRandomRoom();
 		}
@@ -143,7 +143,7 @@ public class WorkerMenu : MonoBehaviour
 			{
 				GUILayout.BeginHorizontal();
 				GUILayout.Label(roomInfo.name + " " + roomInfo.playerCount + "/" + roomInfo.maxPlayers);
-				if (GUILayout.Button("Join", GUILayout.Width(150f)))
+				if (PadPointer.LayoutButton("Join", GUILayout.Width(150f)))
 				{
 					PhotonNetwork.JoinRoom(roomInfo.name);
 				}

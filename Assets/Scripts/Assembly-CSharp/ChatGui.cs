@@ -199,7 +199,7 @@ public class ChatGui : MonoBehaviour, IChatClientListener
 		}
 		GUI.SetNextControlName("ChatInput");
 		inputLine = GUILayout.TextField(inputLine);
-		if (GUILayout.Button("Send", GUILayout.ExpandWidth(false)))
+		if (PadPointer.LayoutButton("Send", GUILayout.ExpandWidth(false)))
 		{
 			GuiSendsMsg();
 		}

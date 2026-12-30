@@ -55,7 +55,7 @@ public class DemoMecanimGUI : PunBehaviour
 		{
 			text = "Close";
 		}
-		if (GUILayout.Button(text, GUILayout.Width(110f)))
+		if (PadPointer.LayoutButton(text, GUILayout.Width(110f)))
 		{
 			m_IsOpen = !m_IsOpen;
 		}

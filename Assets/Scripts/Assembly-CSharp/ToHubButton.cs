@@ -47,7 +47,7 @@ public class ToHubButton : MonoBehaviour
 			int num = ButtonTexture.width + 4;
 			int num2 = ButtonTexture.height + 4;
 			ButtonRect = new Rect(Screen.width - num, Screen.height - num2, num, num2);
-			if (GUI.Button(ButtonRect, ButtonTexture, GUIStyle.none))
+			if (PadPointer.Button(ButtonRect, ButtonTexture, GUIStyle.none))
 			{
 				PhotonNetwork.Disconnect();
 				Application.LoadLevel(0);

@@ -27,12 +27,12 @@ public class PickupDemoGui : MonoBehaviour
 			{
 				if (disabledPickupItem.PickupIsMine && disabledPickupItem.SecondsBeforeRespawn <= 0f)
 				{
-					if (GUILayout.Button("Drop " + disabledPickupItem.name))
+					if (PadPointer.LayoutButton("Drop " + disabledPickupItem.name))
 					{
 						disabledPickupItem.Drop();
 					}
 					GameObject gameObject = PhotonNetwork.player.TagObject as GameObject;
-					if (gameObject != null && GUILayout.Button("Drop here " + disabledPickupItem.name))
+					if (gameObject != null && PadPointer.LayoutButton("Drop here " + disabledPickupItem.name))
 					{
 						Vector3 insideUnitSphere = Random.insideUnitSphere;
 						insideUnitSphere.y = 0f;
@@ -56,11 +56,11 @@ public class PickupDemoGui : MonoBehaviour
 				GUILayout.Label("  " + item.ToStringFull() + " Score: " + item.GetScore());
 			}
 		}
-		if (GUILayout.Button("to red"))
+		if (PadPointer.LayoutButton("to red"))
 		{
 			PhotonNetwork.player.SetTeam(PunTeams.Team.red);
 		}
-		if (GUILayout.Button("to blue"))
+		if (PadPointer.LayoutButton("to blue"))
 		{
 			PhotonNetwork.player.SetTeam(PunTeams.Team.blue);
 		}

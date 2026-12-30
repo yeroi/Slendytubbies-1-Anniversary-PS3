@@ -39,11 +39,11 @@ public class RandomMatchmaker : PunBehaviour
 		if (PhotonNetwork.connectionStateDetailed == PeerState.Joined)
 		{
 			bool flag = GameLogic.playerWhoIsIt == PhotonNetwork.player.ID;
-			if (flag && GUILayout.Button("Marco!"))
+			if (flag && PadPointer.LayoutButton("Marco!"))
 			{
 				myPhotonView.RPC("Marco", PhotonTargets.All);
 			}
-			if (!flag && GUILayout.Button("Polo!"))
+			if (!flag && PadPointer.LayoutButton("Polo!"))
 			{
 				myPhotonView.RPC("Polo", PhotonTargets.All);
 			}
