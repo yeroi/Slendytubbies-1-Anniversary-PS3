@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 public static class AnniversaryPad {
     static int choice, index, length, consumed, frame, lastPage=-1;
     public static bool Return {get{return ConsolePad.Back||Input.GetKeyDown(KeyCode.Escape);}}
@@ -27,13 +27,13 @@ public static class AnniversaryPad {
     public static bool Button(Rect rect,Texture texture){return Draw(rect,new GUIContent(texture));}
     static bool Draw(Rect rect,GUIContent content){
         bool focus=index++==choice;
-        bool click=GUI.Button(rect,content);
+        bool click=PadPointer.Button(rect,content);
         if(focus)Mark(rect);
         return click||Press(focus);
     }
     public static bool Row(string text,params GUILayoutOption[] opts){
         bool focus=index++==choice;
-        bool click=GUILayout.Button(text,opts);
+        bool click=PadPointer.LayoutButton(text,opts);
         if(focus)Mark(GUILayoutUtility.GetLastRect());
         return click||Press(focus);
     }
